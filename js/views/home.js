@@ -20,7 +20,7 @@ export async function categoryImage(cat, recipes) {
     const u = await photoUrl(withPhoto[0].photoId, "full");
     if (u) return { url: u, isPhoto: true };
   }
-  return { url: defaultCategoryImage(cat.defaultImage), isPhoto: false };
+  return defaultCategoryImage(cat.defaultImage);
 }
 
 export async function renderHome() {

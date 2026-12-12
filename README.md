@@ -66,7 +66,7 @@ pour installer l'application. Le plus simple reste GitHub Pages.
 | Logo | remplacer `assets/logo/logo.svg` (ou changer `LOGO_URL` dans `js/config.js`) |
 | Icône de l'application | `assets/icons/` (PNG 192 et 512 px) |
 | Illustrations (ornements, brin d'herbe, fouet…) | `assets/illustrations/` |
-| Images par défaut des catégories | `assets/categories/<clé>.svg` (aussi remplaçables depuis l'appli : « Choisir une photo ») |
+| Images par défaut des catégories | `assets/categories/<clé>.jpg` (photos) et `.svg` (illustrations) ; Clery peut aussi choisir sa photo dans l'appli |
 | Message des recettes sans photo | `NO_PHOTO_MESSAGE` dans `js/config.js` |
 | Modèle du PDF (marges, tailles, couleurs, colonnes) | `js/pdf/template.js` |
 | Fiche « carnet » à l'écran | `css/carnet.css` et `carnetSheet()` dans `js/ui/components.js` |
@@ -104,3 +104,18 @@ distante n'est active aujourd'hui**.
 L'application demande au navigateur un stockage « persistant ». Attention tout de même :
 désinstaller l'application ou effacer les données de Chrome efface les recettes, tant
 que la sauvegarde n'est pas en place.
+
+## Crédits photos
+
+Photos par défaut des catégories, sous [licence Unsplash](https://unsplash.com/license)
+(utilisation libre et gratuite, attribution appréciée), recadrées en 1200 × 615 :
+
+| Catégorie | Photo | Auteur |
+|---|---|---|
+| Apéritifs | https://unsplash.com/photos/ikJVpxUK4ZA | Maddi Bazzocco |
+| Entrées | https://unsplash.com/photos/0IgN3TbE4rM | Christine Isakzhanova |
+| Plats | https://unsplash.com/photos/sxdkUGB7cdc | Holly Spangler |
+| Desserts | https://unsplash.com/photos/zQ4jrYelvLs | Kavya P K |
+| Sauces | https://unsplash.com/photos/hM6xld1IBrk | Victoria |
+
+Ces photos illustrent les catégories ; ce ne sont pas des recettes de Clery.
