@@ -7,17 +7,11 @@ import { icons } from "../ui/icons.js";
 import { LOGO_URL, APP_NAME, defaultCategoryImage } from "../config.js";
 import { confirmDanger, toast } from "../ui/dom.js";
 
-/** Image d'une vignette : photo choisie > photo de la dernière recette > illustration. */
-export async function categoryImage(cat, recipes) {
+/** Image d'une vignette : photo choisie par Clery pour la catégorie, sinon l'image par défaut.
+ *  (Les photos des recettes ne remplacent jamais la photo de la catégorie.) */
+export async function categoryImage(cat) {
   if (cat.photoId) {
     const u = await photoUrl(cat.photoId, "full");
-    if (u) return { url: u, isPhoto: true };
-  }
-  const withPhoto = recipes.filter((r) => r.photoId && (cat.id === "sans-categorie"
-    ? r.categoryIds.length === 0 : r.categoryIds.includes(cat.id)))
-    .sort((a, b) => (b.favorite - a.favorite) || (b.updatedAt - a.updatedAt));
-  if (withPhoto.length) {
-    const u = await photoUrl(withPhoto[0].photoId, "full");
     if (u) return { url: u, isPhoto: true };
   }
   return defaultCategoryImage(cat.defaultImage);
@@ -30,7 +24,7 @@ export async function renderHome() {
   const tiles = [...cats];
   if (uncategorized.length) tiles.push({ id: "sans-categorie", name: "Sans catégorie", defaultImage: null });
 
-  const images = await Promise.all(tiles.map((c) => categoryImage(c, recipes)));
+  const images = await Promise.all(tiles.map((c) => categoryImage(c)));
   const counts = tiles.map((c) => c.id === "sans-categorie" ? uncategorized.length
     : recipes.filter((r) => r.categoryIds.includes(c.id)).length);
   const noPhoto = recipes.filter((r) => !r.photoId).length;

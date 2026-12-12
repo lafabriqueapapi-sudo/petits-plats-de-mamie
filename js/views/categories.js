@@ -17,7 +17,7 @@ import { goBack } from "../router.js";
 export async function renderCategories() {
   const view = document.getElementById("view");
   const [cats, recipes] = await Promise.all([allCategories(), activeRecipes()]);
-  const imgs = await Promise.all(cats.map((c) => categoryImage(c, recipes)));
+  const imgs = await Promise.all(cats.map((c) => categoryImage(c)));
   const count = (c) => recipes.filter((r) => r.categoryIds.includes(c.id)).length;
 
   view.innerHTML = `

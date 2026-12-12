@@ -7,6 +7,8 @@ sur le téléphone.
 ## Ce que fait l'application
 
 - **Accueil** : grandes vignettes des catégories (Apéritifs, Entrées, Plats, Desserts, Sauces au départ).
+  Chaque vignette garde sa propre photo (photo par défaut, ou celle choisie dans « Mes catégories ») ;
+  les photos des recettes ne la remplacent jamais.
 - **Recettes** : nom, une photo du plat terminé (facultative, remplaçable, supprimable),
   ingrédients et étapes (ajout, modification, suppression, glisser-déposer), catégories
   multiples, « Mes notes », aperçu de la fiche avant de terminer.

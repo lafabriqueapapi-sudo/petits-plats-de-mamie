@@ -3,7 +3,7 @@
  * À chaque nouvelle version publiée, augmentez VERSION pour mettre à jour le cache.
  * (Les recettes et photos ne sont PAS ici : elles sont dans IndexedDB.)
  */
-const VERSION = "v1.2.1";
+const VERSION = "v1.2.2";
 const CACHE = "petits-plats-" + VERSION;
 
 const FILES = [
