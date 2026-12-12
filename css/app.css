@@ -389,7 +389,9 @@ body.editing #toast { bottom: 100px; }
 
 @media (min-width: 640px) {
   .view, .bottom-nav { max-width: 640px; margin: 0 auto; }
-  .bottom-nav { left: 50%; transform: translateX(-50%); width: 100%; }
+  .bottom-nav { left: 0; right: 0; }
+  .fab, .action-bar { right: max(16px, calc(50% - 304px)); }
+  .action-bar { left: max(0px, calc(50% - 320px)); right: max(0px, calc(50% - 320px)); }
   .recipe-grid { grid-template-columns: repeat(3, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
