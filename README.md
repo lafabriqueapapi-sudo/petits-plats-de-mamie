@@ -113,9 +113,9 @@ Photos par défaut des catégories, sous [licence Unsplash](https://unsplash.com
 | Catégorie | Photo | Auteur |
 |---|---|---|
 | Apéritifs | https://unsplash.com/photos/ikJVpxUK4ZA | Maddi Bazzocco |
-| Entrées | https://unsplash.com/photos/0IgN3TbE4rM | Christine Isakzhanova |
+| Entrées | https://unsplash.com/photos/T_sZySymcnA | Farhad Ibrahimzade |
 | Plats | https://unsplash.com/photos/sxdkUGB7cdc | Holly Spangler |
 | Desserts | https://unsplash.com/photos/zQ4jrYelvLs | Kavya P K |
-| Sauces | https://unsplash.com/photos/hM6xld1IBrk | Victoria |
+| Sauces | https://unsplash.com/photos/PQ5_b0Bzpd8 | David Todd McCarty |
 
 Ces photos illustrent les catégories ; ce ne sont pas des recettes de Clery.
