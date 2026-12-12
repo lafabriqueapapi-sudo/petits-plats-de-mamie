@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Les petits plats de Mamie</title>
+  <meta name="description" content="Le carnet de recettes personnel de Clery.">
+  <meta name="theme-color" content="#fbf6ec">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="preload" href="assets/fonts/dancing-script.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/carnet.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <main id="view" class="view" tabindex="-1">
+    <div class="splash"><img src="assets/logo/logo.svg" alt="Les petits plats de Mamie"></div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navigation principale">
+    <a href="#/" data-tab="accueil">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h4.5v-5.5h4V20h4.5V9.5"/></svg>
+      <span>Accueil</span></a>
+    <a href="#/recherche" data-tab="recherche">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>
+      <span>Recherche</span></a>
+    <a href="#/favoris" data-tab="favoris">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v6.5a2.5 2.5 0 0 0 5 0V3"/><path d="M10.5 3v6"/><path d="M10.5 12v9"/><path d="M16.5 3c-1.7 1-2.5 3.5-2.5 6.5 0 1.6.9 2.5 2.5 2.5V21"/></svg>
+      <span>Favoris</span></a>
+    <a href="#/corbeille" data-tab="corbeille">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9.5 7V4.5h5V7"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>
+      <span>Corbeille</span></a>
+  </nav>
+  <noscript>Cette application a besoin de JavaScript pour fonctionner.</noscript>
+</body>
+</html>

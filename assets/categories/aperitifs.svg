@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<defs><radialGradient id="g" cx="70%" cy="45%" r="75%"><stop offset="0" stop-color="#F7EEDD"/><stop offset="1" stop-color="#E7D6B6"/></radialGradient></defs>
+<rect width="800" height="500" fill="url(#g)"/>
+<g opacity=".18" fill="none" stroke="#7A5A40" stroke-width="2"><circle cx="560" cy="250" r="210"/><circle cx="560" cy="250" r="196" stroke-dasharray="2 9"/></g>
+<g fill="none" stroke="#7A5A40" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" transform="translate(420 70)">
+<!-- verre -->
+<path d="M40 20 h110 c 0 70 -20 110 -55 118 c -35 -8 -55 -48 -55 -118z" fill="#E9C9A0" fill-opacity=".5"/>
+<path d="M48 70 h94" stroke-opacity=".5"/>
+<path d="M95 138 v 150"/><path d="M45 300 c 15 -12 85 -12 100 0"/>
+<!-- olives -->
+<path d="M150 40 L 300 300" stroke-width="3"/>
+<ellipse cx="190" cy="112" rx="20" ry="26" transform="rotate(-30 190 112)" fill="#9CA77A" fill-opacity=".6"/>
+<ellipse cx="222" cy="168" rx="20" ry="26" transform="rotate(-30 222 168)" fill="#9CA77A" fill-opacity=".6"/>
+<ellipse cx="254" cy="224" rx="20" ry="26" transform="rotate(-30 254 224)" fill="#9CA77A" fill-opacity=".6"/>
+<circle cx="147" cy="35" r="7" fill="#C2734F"/>
+</g></svg>

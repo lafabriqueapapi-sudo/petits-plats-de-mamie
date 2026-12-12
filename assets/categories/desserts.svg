@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<defs><radialGradient id="g" cx="70%" cy="45%" r="75%"><stop offset="0" stop-color="#F8ECE2"/><stop offset="1" stop-color="#E9CDBB"/></radialGradient></defs>
+<rect width="800" height="500" fill="url(#g)"/>
+<g opacity=".18" fill="none" stroke="#7A5A40" stroke-width="2"><circle cx="560" cy="250" r="210"/><circle cx="560" cy="250" r="196" stroke-dasharray="2 9"/></g>
+<g fill="none" stroke="#7A5A40" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" transform="translate(380 110)">
+<path d="M20 150 c 0 -40 320 -40 320 0 v 40 c 0 30 -320 30 -320 0z" fill="#E3B783" fill-opacity=".55"/>
+<path d="M20 150 c 0 30 320 30 320 0"/>
+<path d="M40 150 c 20 -18 40 18 60 0 c 20 -18 40 18 60 0 c 20 -18 40 18 60 0 c 20 -18 40 18 60 0 c 20 -18 30 10 40 0" stroke-width="3"/>
+<g fill="#D98463" fill-opacity=".7"><circle cx="100" cy="132" r="14"/><circle cx="160" cy="126" r="14"/><circle cx="220" cy="128" r="14"/><circle cx="270" cy="136" r="12"/><circle cx="130" cy="145" r="12"/><circle cx="195" cy="146" r="12"/><circle cx="245" cy="148" r="11"/></g>
+<path d="M0 230 c 30 18 330 18 360 0" stroke-width="3"/>
+<path d="M180 40 c -10 -30 20 -40 10 -70" stroke-width="3" stroke-opacity=".5"/>
+</g></svg>
