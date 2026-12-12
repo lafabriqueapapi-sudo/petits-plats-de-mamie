@@ -19,12 +19,12 @@ export async function renderRecipe(id) {
 
   view.innerHTML = `
     <div class="recipe-page">
-      <header class="page-head on-paper">
-        <button type="button" class="icon-btn" data-back aria-label="Retour">${icons.back}</button>
-        <span class="head-spacer"></span>
-        ${r.deletedAt ? "" : `<button type="button" class="icon-btn fav-btn big" data-fav aria-pressed="${r.favorite}"
+      <header class="recipe-head">
+        <button type="button" class="round-btn" data-back aria-label="Retour">${icons.back}</button>
+        <div class="app-label">Les petits plats de Mamie</div>
+        ${r.deletedAt ? "" : `<button type="button" class="round-btn light fav-btn" data-fav aria-pressed="${r.favorite}"
           aria-label="${r.favorite ? "Retirer des favoris" : "Ajouter aux favoris"}">${forkIcon(r.favorite)}</button>
-        <button type="button" class="icon-btn" data-more aria-label="Plus d'actions">${icons.more}</button>`}
+        <button type="button" class="icon-btn more-btn" data-more aria-label="Plus d'actions">${icons.more}</button>`}
       </header>
       ${r.deletedAt ? `<div class="notice"><p>Cette recette est dans la corbeille.</p>
         <div class="notice-actions"><button type="button" class="btn small primary" data-restore>Restaurer</button></div></div>` : ""}

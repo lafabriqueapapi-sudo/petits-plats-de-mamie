@@ -3,7 +3,7 @@
  * À chaque nouvelle version publiée, augmentez VERSION pour mettre à jour le cache.
  * (Les recettes et photos ne sont PAS ici : elles sont dans IndexedDB.)
  */
-const VERSION = "v1.0.1";
+const VERSION = "v1.1.0";
 const CACHE = "petits-plats-" + VERSION;
 
 const FILES = [
@@ -24,7 +24,8 @@ const FILES = [
   "assets/categories/desserts.svg", "assets/categories/sauces.svg", "assets/categories/autre.svg",
   "assets/illustrations/appareil-photo.svg", "assets/illustrations/brin-herbe.svg", "assets/illustrations/coin.svg",
   "assets/illustrations/cuillere-bois.svg", "assets/illustrations/fleur.svg", "assets/illustrations/fouet.svg",
-  "assets/illustrations/separateur.svg",
+  "assets/illustrations/separateur.svg", "assets/illustrations/persil.svg", "assets/illustrations/cocotte.svg",
+  "assets/illustrations/toque.svg", "assets/illustrations/coeur-separateur.svg", "assets/illustrations/dentelle.svg",
 ];
 
 self.addEventListener("install", (event) => {

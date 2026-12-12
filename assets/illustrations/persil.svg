@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<defs><g id="f"><path d="M0 0 c-6 -4 -12 -2 -12 4 c4 0 6 2 4 6 c6 0 8 -4 8 -10z M0 0 c-2 -8 2 -14 8 -14 c0 4 -2 6 -6 6 c4 4 4 8 -2 8z M0 0 c8 -2 14 2 14 8 c-4 0 -6 -2 -8 2 c-4 -4 -6 -6 -6 -10z"/></g></defs>
+<g fill="none" stroke="#4F6B3A" stroke-width="2" stroke-linecap="round"><path d="M20 112 C 40 90, 54 66, 60 36"/><path d="M44 80 C 64 74, 84 64, 98 48"/><path d="M32 94 C 28 74, 22 60, 14 48"/></g>
+<g fill="#7E9A5A" stroke="#4F6B3A" stroke-width="1.2" stroke-linejoin="round">
+<use href="#f" transform="translate(60 34) scale(1.5)"/><use href="#f" transform="translate(98 46) rotate(40) scale(1.4)"/>
+<use href="#f" transform="translate(14 46) rotate(-40) scale(1.4)"/><use href="#f" transform="translate(52 56) rotate(20) scale(1.1)"/>
+<use href="#f" transform="translate(76 64) rotate(60) scale(1.1)"/></g></svg>

@@ -7,9 +7,11 @@ export const PDF_TEMPLATE = {
   page: { width: 210, height: 297, margin: 17 },
 
   colors: {
-    paper: [252, 248, 240],     // fond crème très léger (imprimable)
+    paper: [249, 241, 226],     // papier parchemin clair (imprimable)
+    tag: [242, 225, 196],       // étiquettes de section et encadré des notes
+    lace: [255, 251, 242],      // festons de la bordure dentelle
     frame: [184, 154, 118],     // cadre fin
-    title: [107, 74, 51],       // marron chaud
+    title: [90, 58, 36],        // brun chaud (titres, pastilles)
     heading: [138, 106, 79],    // sépia
     text: [62, 44, 32],         // encre
     accent: [194, 115, 79],     // terracotta douce

@@ -60,41 +60,48 @@ export function listToolbar({ count, sort, mode }) {
   </div>`;
 }
 
-const ornament = `<img class="ornament" src="assets/illustrations/separateur.svg" alt="" aria-hidden="true">`;
-
-/** La fiche recette façon ancien carnet (utilisée pour la consultation et l'aperçu). */
+/**
+ * La fiche recette façon ancien carnet de famille (consultation et aperçu).
+ * Mise en page inspirée de la maquette : titre manuscrit + photo « polaroïd »,
+ * étiquettes de section, étapes en pastilles, encadré des notes.
+ */
 export function carnetSheet(r, categories = []) {
   const catNames = categories.filter((c) => r.categoryIds.includes(c.id)).map((c) => c.name);
   const ingredients = r.ingredients.filter((i) => i.text.trim());
   const steps = r.steps.filter((s) => s.text.trim());
-  return `<article class="carnet">
-    <img class="corner tl" src="assets/illustrations/coin.svg" alt="" aria-hidden="true">
-    <img class="corner tr" src="assets/illustrations/coin.svg" alt="" aria-hidden="true">
-    <header class="carnet-head">
-      ${catNames.length ? `<p class="carnet-cats">${catNames.map(esc).join(" · ")}</p>` : ""}
-      <h1 class="carnet-title">${esc(r.title || "Recette sans titre")}</h1>
-      ${r.isExample ? '<p class="carnet-example">Recette d\'exemple</p>' : ""}
-      ${ornament}
-    </header>
-    <div class="carnet-photo">${r.photoId
-      ? `<figure class="photo-frame"><img data-photo="${esc(r.photoId)}" data-size="full" alt="Photo du plat : ${esc(r.title)}"></figure>`
-      : noPhoto("framed")}</div>
-    <section class="carnet-section">
-      <h2 class="carnet-h">Ingrédients</h2>
-      ${ingredients.length
-        ? `<ul class="carnet-ingredients">${ingredients.map((i) => `<li>${esc(i.text)}</li>`).join("")}</ul>`
-        : '<p class="carnet-empty">Aucun ingrédient pour l\'instant.</p>'}
-    </section>
-    <section class="carnet-section">
-      <h2 class="carnet-h">Préparation</h2>
-      ${steps.length
-        ? `<ol class="carnet-steps">${steps.map((s, n) => `<li><span class="step-num">${n + 1}</span><p>${esc(s.text)}</p></li>`).join("")}</ol>`
-        : '<p class="carnet-empty">Aucune étape pour l\'instant.</p>'}
-    </section>
-    ${r.notes.trim() ? `<section class="carnet-section carnet-notes">
-      <h2 class="carnet-h">Mes notes</h2>
+  return `<div class="carnet-lace"><article class="carnet">
+    <div class="carnet-top">
+      <header class="carnet-head">
+        ${catNames.length ? `<p class="carnet-cats">${catNames.map(esc).join(" · ")}</p>` : ""}
+        <h1 class="carnet-title">${esc(r.title || "Recette sans titre")}</h1>
+        ${r.isExample ? '<p class="carnet-example">Recette d\'exemple</p>' : ""}
+        <img class="ornament" src="assets/illustrations/coeur-separateur.svg" alt="" aria-hidden="true">
+      </header>
+      <figure class="polaroid ${r.photoId ? "" : "is-empty"}">${r.photoId
+        ? `<img data-photo="${esc(r.photoId)}" data-size="full" alt="Photo du plat : ${esc(r.title)}">`
+        : noPhoto("framed")}</figure>
+    </div>
+
+    <div class="carnet-cols">
+      <section class="carnet-section col-ingredients">
+        <h2 class="carnet-tag"><img src="assets/illustrations/persil.svg" alt="" aria-hidden="true" class="tag-deco left"><span>Ingrédients</span></h2>
+        ${ingredients.length
+          ? `<ul class="carnet-ingredients">${ingredients.map((i) => `<li>${esc(i.text)}</li>`).join("")}</ul>`
+          : '<p class="carnet-empty">Aucun ingrédient pour l\'instant.</p>'}
+        <img class="col-illu" src="assets/illustrations/cocotte.svg" alt="" aria-hidden="true">
+      </section>
+      <section class="carnet-section col-steps">
+        <h2 class="carnet-tag"><span>Préparation</span><img src="assets/illustrations/toque.svg" alt="" aria-hidden="true" class="tag-deco right"></h2>
+        ${steps.length
+          ? `<ol class="carnet-steps">${steps.map((s, n) => `<li><span class="step-num">${n + 1}</span><p>${esc(s.text)}</p></li>`).join("")}</ol>`
+          : '<p class="carnet-empty">Aucune étape pour l\'instant.</p>'}
+      </section>
+    </div>
+
+    ${r.notes.trim() ? `<section class="carnet-notes">
+      <h2>Mes notes…</h2>
       <p>${esc(r.notes)}</p>
+      <svg class="notes-heart" viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33 C8 25 3 19 3 12 C3 6 8 3 12 3 C16 3 19 6 20 9 C21 6 24 3 28 3 C32 3 37 6 37 12 C37 19 32 25 20 33Z" fill="none" stroke="#6B4A33" stroke-width="2.2"/></svg>
     </section>` : ""}
-    <footer class="carnet-foot"><img src="assets/illustrations/brin-herbe.svg" alt="" aria-hidden="true"></footer>
-  </article>`;
+  </article></div>`;
 }

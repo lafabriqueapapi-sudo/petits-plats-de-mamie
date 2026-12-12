@@ -133,8 +133,11 @@ function layout(doc, data, opt, draw, assets = {}) {
   y += titleLines.length * titleLh + 2.5;
 
   // Séparation décorative sous le titre
-  if (draw) drawDivider(doc, W / 2, y + 1.5);
-  y += 7 + 2 * k;
+  if (draw) {
+    if (assets.heart) doc.addImage(assets.heart, "PNG", W / 2 - 30, y - 1, 60, 10, undefined, "FAST");
+    else drawDivider(doc, W / 2, y + 1.5);
+  }
+  y += 10 + 2 * k;
 
   const top = y;
   const contentW = W - 2 * M;
@@ -151,22 +154,26 @@ function layout(doc, data, opt, draw, assets = {}) {
   /* Colonne de gauche : photo + ingrédients */
   let ly = top;
   if (data.hasPhoto) {
+    // Photo façon polaroïd : marge blanche plus large en bas, légère ombre
     const ph = leftW * opt.photoAspect;
+    const pad = 2.2, bottomPad = 6;
     if (draw) {
-      doc.setFillColor(255, 255, 255);
-      doc.setDrawColor(...T.colors.frame);
-      doc.setLineWidth(0.25);
-      doc.rect(leftX, ly, leftW, ph, "FD");
-      doc.addImage(assets.photo, "JPEG", leftX + 1.4, ly + 1.4, leftW - 2.8, ph - 2.8, undefined, "FAST");
+      doc.setFillColor(214, 196, 168);
+      doc.rect(leftX + 0.9, ly + 0.9, leftW, ph + bottomPad - pad, "F");
+      doc.setFillColor(255, 253, 247);
+      doc.setDrawColor(226, 212, 188);
+      doc.setLineWidth(0.2);
+      doc.rect(leftX, ly, leftW, ph + bottomPad - pad, "FD");
+      doc.addImage(assets.photo, "JPEG", leftX + pad, ly + pad, leftW - 2 * pad, ph - 2 * pad, undefined, "FAST");
     }
-    ly += ph + gap(7);
+    ly += ph + bottomPad - pad + gap(6);
   }
-  ly = section(doc, "Ingrédients", leftX, ly, leftW, draw, k);
+  ly = section(doc, "Ingrédients", leftX, ly, leftW, draw, k, assets.persil, "left");
   setFont(doc, "serif", body, T.colors.text);
   for (const ing of data.ingredients) {
     const lines = doc.splitTextToSize(ing, leftW - 4.5);
     if (draw && ly + lines.length * lineMm(body) <= bottomLimit + 0.5) {
-      doc.setFillColor(...T.colors.accent);
+      doc.setFillColor(...T.colors.title);
       doc.circle(leftX + 1.1, ly + body * PT * 0.52, 0.55 * Math.max(k, 0.85), "F");
       doc.text(lines, leftX + 4.5, ly, { baseline: "top" });
     } else if (draw && opt.truncate && ly < bottomLimit) {
@@ -178,15 +185,20 @@ function layout(doc, data, opt, draw, assets = {}) {
 
   /* Colonne de droite : étapes numérotées */
   let ry = top;
-  ry = section(doc, "Préparation", rightX, ry, rightW, draw, k);
+  ry = section(doc, "Préparation", rightX, ry, rightW, draw, k, assets.toque, "right");
   const numW = 7.5;
   data.steps.forEach((step, i) => {
     setFont(doc, "serif", body, T.colors.text);
     const lines = doc.splitTextToSize(step, rightW - numW);
     const fits = ry + lines.length * lineMm(body) <= bottomLimit + 0.5;
     if (draw && (fits || opt.truncate) && ry < bottomLimit) {
-      setFont(doc, "script", T.sizes.stepNumber * Math.max(k, 0.8), T.colors.accent);
-      doc.text(String(i + 1), rightX + 1, ry - 1.2 * k, { baseline: "top" });
+      // Numéro dans une pastille brune
+      const r = 2.3 * Math.max(k, 0.85);
+      const cy = ry + body * PT * 0.55;
+      doc.setFillColor(...T.colors.title);
+      doc.circle(rightX + r, cy, r, "F");
+      setFont(doc, "serifBold", 8.2 * Math.max(k, 0.85), [255, 247, 234]);
+      doc.text(String(i + 1), rightX + r, cy, { align: "center", baseline: "middle" });
       setFont(doc, "serif", body, T.colors.text);
       if (fits) doc.text(lines, rightX + numW, ry, { baseline: "top" });
       else { ry = truncated(doc, lines, rightX + numW, ry, bottomLimit, body); return; }
@@ -197,15 +209,30 @@ function layout(doc, data, opt, draw, assets = {}) {
   /* Mes notes */
   let by = Math.max(ly, ry);
   const notesSize = T.sizes.notes * k;
+  // Encadré « Mes notes… » façon petit papier, texte manuscrit
   const notesBlock = (x, yy, w) => {
-    yy = section(doc, "Mes notes", x, yy, w, draw, k);
-    setFont(doc, "serifItalic", notesSize, T.colors.text);
-    const lines = doc.splitTextToSize(data.notes, w);
-    if (draw) {
-      if (yy + lines.length * lineMm(notesSize) <= bottomLimit + 0.5) doc.text(lines, x, yy, { baseline: "top" });
-      else if (opt.truncate) truncated(doc, lines, x, yy, bottomLimit, notesSize);
+    const padX = 4, padTop = 3, titleH = 8;
+    setFont(doc, "script", notesSize * 1.15, T.colors.text);
+    const lines = doc.splitTextToSize(data.notes, w - 2 * padX - 6);
+    const textH = lines.length * notesSize * 1.15 * 1.2 * PT;
+    const boxH = padTop + titleH + textH + 3;
+    if (draw && (yy + boxH <= bottomLimit + 0.5 || opt.truncate)) {
+      doc.setFillColor(214, 196, 168);
+      doc.rect(x + 0.8, yy + 0.8, w, Math.min(boxH, bottomLimit - yy), "F");
+      doc.setFillColor(...T.colors.tag);
+      doc.setDrawColor(...T.colors.frame);
+      doc.setLineWidth(0.2);
+      doc.rect(x, yy, w, Math.min(boxH, bottomLimit - yy), "FD");
+      setFont(doc, "script", 15 * Math.max(k, 0.85), T.colors.title);
+      doc.text("Mes notes…", x + padX, yy + padTop, { baseline: "top" });
+      drawHeart(doc, x + w - 7, yy + 3.5, 1);
+      setFont(doc, "script", notesSize * 1.15, T.colors.text);
+      doc.setLineHeightFactor(1.2);
+      if (yy + boxH <= bottomLimit + 0.5) doc.text(lines, x + padX, yy + padTop + titleH, { baseline: "top" });
+      else truncated(doc, lines, x + padX, yy + padTop + titleH, bottomLimit - 2, notesSize * 1.15 * 1.2 / T.layout.lineHeight);
+      doc.setLineHeightFactor(lh);
     }
-    return yy + lines.length * lineMm(notesSize);
+    return yy + boxH;
   };
   let columnsBottom = Math.max(ly, ry);
   if (hasNotes) {
@@ -215,11 +242,8 @@ function layout(doc, data, opt, draw, assets = {}) {
     if (notesPlacement === "bottom") {
       by = columnsBottom + gap(4);
       if (draw) {
-        doc.setDrawColor(...T.colors.rule);
-        doc.setLineWidth(0.2);
-        doc.line(W / 2 - 30, by, W / 2 + 30, by);
       }
-      by = notesBlock(M, by + gap(4), contentW);
+      by = notesBlock(M, by, contentW);
     }
   }
   const usedBottom = Math.max(ly, ry, hasNotes && notesPlacement === "bottom" ? by : 0);
@@ -234,11 +258,11 @@ function layout(doc, data, opt, draw, assets = {}) {
   }
 
   // Petite illustration si la colonne de gauche a de la place (recettes sans photo surtout)
-  if (draw && assets.sprig && !(hasNotes && notesPlacement === "bottom")) {
+  if (draw && assets.cocotte && !(hasNotes && notesPlacement === "bottom")) {
     const free = bottomLimit - ly;
-    if (free > 38) {
-      const h = Math.min(55, free - 8), w = h * 0.6;
-      doc.addImage(assets.sprig, "PNG", leftX + leftW / 2 - w / 2, bottomLimit - h - 2, w, h, undefined, "FAST");
+    if (free > 30) {
+      const w = Math.min(leftW * 0.85, (free - 8) / 0.65), h = w * 0.65;
+      doc.addImage(assets.cocotte, "PNG", leftX + leftW / 2 - w / 2, bottomLimit - h - 2, w, h, undefined, "FAST");
     }
   }
 
@@ -258,17 +282,38 @@ function truncated(doc, lines, x, y, limit, size) {
   return limit + 1;
 }
 
-function section(doc, label, x, y, w, draw, k) {
-  const size = T.sizes.heading * Math.max(k, 0.85);
-  setFont(doc, "serifBold", size, T.colors.heading);
+/** Titre de section sur une étiquette aux coins découpés (comme la maquette). */
+function section(doc, label, x, y, w, draw, k, deco, decoSide) {
+  const h = 10 * Math.max(Math.min(k, 1.05), 0.85);
   if (draw) {
-    doc.text(label.toUpperCase(), x, y, { baseline: "top", charSpace: 0.7 });
-    doc.setDrawColor(...T.colors.accent);
-    doc.setLineWidth(0.3);
-    const lineY = y + size * PT * 1.25 + 1;
-    doc.line(x, lineY, x + 12, lineY);
+    const c = 2;
+    const pts = [[x + c, y], [x + w - c, y], [x + w, y + c], [x + w, y + h - c], [x + w - c, y + h], [x + c, y + h], [x, y + h - c], [x, y + c]];
+    const poly = (p, style) => doc.lines(p.slice(1).map((q, i) => [q[0] - p[i][0], q[1] - p[i][1]]), p[0][0], p[0][1], [1, 1], style, true);
+    doc.setFillColor(...T.colors.tag);
+    doc.setDrawColor(...T.colors.frame);
+    doc.setLineWidth(0.2);
+    poly(pts, "FD");
+    doc.setLineDashPattern([0.8, 0.6], 0);
+    const i = 1.1;
+    poly([[x + c + i * 0.4, y + i], [x + w - c - i * 0.4, y + i], [x + w - i, y + c + i * 0.4], [x + w - i, y + h - c - i * 0.4],
+      [x + w - c - i * 0.4, y + h - i], [x + c + i * 0.4, y + h - i], [x + i, y + h - c - i * 0.4], [x + i, y + c + i * 0.4]], "S");
+    doc.setLineDashPattern([], 0);
+    setFont(doc, "script", 17 * Math.max(Math.min(k, 1.05), 0.85), T.colors.title);
+    doc.text(label, x + w / 2 + (decoSide === "left" ? 3 : decoSide === "right" ? -3 : 0), y + h / 2 + 0.3, { align: "center", baseline: "middle" });
+    if (deco) {
+      const dh = h * 0.8, dw = dh * 1.05;
+      const dx = decoSide === "left" ? x + 1.5 : x + w - dw - 1.5;
+      doc.addImage(deco, "PNG", dx, y + (h - dh) / 2, dw, dh, undefined, "FAST");
+    }
   }
-  return y + size * PT * 1.25 + 1 + 4.2 * Math.max(k, 0.8);
+  return y + h + 4 * Math.max(k, 0.8);
+}
+
+function drawHeart(doc, cx, cy, s) {
+  doc.setDrawColor(...T.colors.title);
+  doc.setLineWidth(0.35);
+  doc.lines([[-1.2 * s, -1.6 * s, -3.4 * s, -1.4 * s, -3.4 * s, 0.6 * s], [0, 1.8 * s, 2.2 * s, 3 * s, 3.4 * s, 4 * s],
+    [1.2 * s, -1 * s, 3.4 * s, -2.2 * s, 3.4 * s, -4 * s], [0, -2 * s, -2.2 * s, -2.2 * s, -3.4 * s, -0.6 * s]], cx, cy, [1, 1], "S", true);
 }
 
 function drawDivider(doc, cx, y) {
@@ -290,13 +335,23 @@ function drawDivider(doc, cx, y) {
 
 function drawFrameAndFooter(doc) {
   const { width: W, height: H } = T.page;
+  // Bordure de dentelle : petits festons tout autour de la page
+  const inset = 7, step = 3.3, r = 1.45;
+  const lace = (x, y) => {
+    doc.setFillColor(...T.colors.lace);
+    doc.setDrawColor(...T.colors.frame);
+    doc.setLineWidth(0.18);
+    doc.circle(x, y, r, "FD");
+    doc.setFillColor(...T.colors.frame);
+    doc.circle(x, y, 0.35, "F");
+  };
+  const nx = Math.round((W - 2 * inset) / step), ny = Math.round((H - 2 * inset) / step);
+  const sx = (W - 2 * inset) / nx, sy = (H - 2 * inset) / ny;
+  for (let i = 0; i <= nx; i++) { lace(inset + i * sx, inset); lace(inset + i * sx, H - inset); }
+  for (let j = 1; j < ny; j++) { lace(inset, inset + j * sy); lace(W - inset, inset + j * sy); }
   doc.setDrawColor(...T.colors.frame);
-  doc.setLineWidth(0.35);
-  doc.rect(8, 8, W - 16, H - 16);
-  doc.setLineWidth(0.15);
-  doc.rect(9.6, 9.6, W - 19.2, H - 19.2);
-  doc.setFillColor(...T.colors.accent);
-  for (const [x, y] of [[8.8, 8.8], [W - 8.8, 8.8], [8.8, H - 8.8], [W - 8.8, H - 8.8]]) doc.circle(x, y, 0.7, "F");
+  doc.setLineWidth(0.25);
+  doc.rect(inset + 2.6, inset + 2.6, W - 2 * inset - 5.2, H - 2 * inset - 5.2);
 
   setFont(doc, "script", T.sizes.footer, T.colors.heading);
   const fy = H - 15.5;
@@ -372,7 +427,11 @@ export async function generateRecipePdf(recipe, { truncate = false } = {}) {
   doc.rect(0, 0, W, H, "F");
   const assets = {};
   if (data.hasPhoto) assets.photo = await croppedPhoto(photoBlob, chosen.photoAspect);
-  try { assets.sprig = await svgToPng("assets/illustrations/brin-herbe.svg", 240, 400); } catch (e) { /* facultatif */ }
+  const illu = async (key, file, w, h) => { try { assets[key] = await svgToPng(`assets/illustrations/${file}`, w, h); } catch (e) { /* facultatif */ } };
+  await illu("cocotte", "cocotte.svg", 600, 390);
+  await illu("persil", "persil.svg", 240, 240);
+  await illu("toque", "toque.svg", 240, 216);
+  await illu("heart", "coeur-separateur.svg", 600, 100);
   layout(doc, data, chosen, true, assets);
 
   doc.setProperties({
